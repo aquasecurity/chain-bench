@@ -76,6 +76,7 @@ func PrintOutputToFile(data []checkmodels.CheckRunResult, outputFilePath string,
 		if err != nil {
 			PrintError("Failed to create an output file, make sure your path is valid")
 		}
+		defer outputFile.Close()
 		err = t.Execute(outputFile, reportRes)
 		if err != nil {
 			PrintError("Failed to create the template, check the template is valid")
